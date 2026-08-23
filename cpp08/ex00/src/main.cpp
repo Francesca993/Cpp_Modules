@@ -6,7 +6,7 @@
 /*   By: francesca <francesca@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/07 17:55:45 by francesca         #+#    #+#             */
-/*   Updated: 2026/03/07 18:10:12 by francesca        ###   ########.fr       */
+/*   Updated: 2026/08/23 14:48:49 by francesca        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,4 +39,5 @@ int main(){
     catch (std::exception &e) {
         std::cout << "Eccezione catturata: " << e.what() << std::endl;
     }
+    return (0);
 }

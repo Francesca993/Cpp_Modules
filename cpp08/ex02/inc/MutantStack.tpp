@@ -6,26 +6,21 @@
 /*   By: francesca <francesca@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 10:08:33 by francesca         #+#    #+#             */
-/*   Updated: 2026/03/12 11:56:53 by francesca        ###   ########.fr       */
+/*   Updated: 2026/08/23 18:03:54 by francesca        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "MutantStack.hpp"
 
 template <typename T>
 MutantStack<T>::MutantStack(): std::stack<T>()
 {
-    std::cout << "Constructor MutantStack called" << std::endl;
 }
 
 template <typename T>
 MutantStack<T>::MutantStack(const MutantStack &other) : std::stack<T>(other) {
-    std::cout << "Copy Constructor MutantStack called" << std::endl;
 }
 
 template <typename T>
 MutantStack<T>& MutantStack<T>::operator=(const MutantStack &other) {
-    std::cout << "Copy Assign operator MutantStack called" << std::endl;
     if (this != &other) 
     {
         std::stack<T>::operator=(other);
@@ -35,7 +30,6 @@ MutantStack<T>& MutantStack<T>::operator=(const MutantStack &other) {
 
 template <typename T>
 MutantStack<T>::~MutantStack(){
-    std::cout << "Destructor MutantStack called" << std::endl;
 }
 
 template <typename T>

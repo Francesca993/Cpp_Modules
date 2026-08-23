@@ -6,7 +6,7 @@
 /*   By: francesca <francesca@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 08:00:08 by francesca         #+#    #+#             */
-/*   Updated: 2026/03/12 11:57:52 by francesca        ###   ########.fr       */
+/*   Updated: 2026/08/23 18:04:03 by francesca        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 #include <deque>
 #include <iostream>
 #include <algorithm>
+#include "MutantStack.tpp"
 
 
 template <typename T>

@@ -6,7 +6,7 @@
 /*   By: francesca <francesca@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 10:35:44 by francesca         #+#    #+#             */
-/*   Updated: 2026/03/12 12:29:06 by francesca        ###   ########.fr       */
+/*   Updated: 2026/08/23 18:08:00 by francesca        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ int main()
 {
 
     MutantStack<int> mStack;
+    
+    std::cout << mStack.empty() << std::endl;
 
     for (int i = 0; i < 10; i++)
     {
@@ -30,7 +32,12 @@ int main()
     mStack.push(5);
     mStack.push(737);
     mStack.push(0);
+    
+    MutantStack<int> copy(mStack);
+    MutantStack<int> assigned;
+    assigned = mStack;
 
+    std::stack<int> s(mStack);
     
     MutantStack<int>::iterator it = mStack.begin();
     MutantStack<int>::iterator ite = mStack.end();
@@ -52,9 +59,8 @@ int main()
    //pop() rimuove l’elemento in cima allo stack.
    
    mStack.pop();
-   std::cout << "First element after pop: " << std::endl;
-   MutantStack<int>::iterator itstamp = mStack.begin();
-   std::cout << *itstamp << std::endl;
+   
+   std::cout << "Top after pop: " << mStack.top() << std::endl;
 
    
    return 0; 
