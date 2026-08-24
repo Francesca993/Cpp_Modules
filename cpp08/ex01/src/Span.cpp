@@ -6,7 +6,7 @@
 /*   By: francesca <francesca@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/07 19:04:42 by francesca         #+#    #+#             */
-/*   Updated: 2026/08/23 17:48:59 by francesca        ###   ########.fr       */
+/*   Updated: 2026/08/24 15:08:40 by francesca        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,10 @@ Span::Span() : maxSize(0)
 
 Span::Span(unsigned int size) : maxSize(size)
 {
-    std::cout << "Constructor called whit max size: " << size << std::endl;
 }
 
 Span::Span(const Span &other) : maxSize(other.maxSize), _numbers(other._numbers)
 {
-    std::cout << "Copy Constructor called. " << std::endl;
 }
 
 Span &Span::operator=(const Span &other)
@@ -80,7 +78,7 @@ unsigned int Span::shortestSpan()
 void Span::printNumbers()
 {
     std::cout << "Values: " << std::endl;
-    for (std::vector<int>::iterator it = _numbers.begin(); it < _numbers.end(); it++)
+    for (std::vector<int>::iterator it = _numbers.begin(); it < _numbers.end(); ++it)
     {
 
         std::cout << *it;

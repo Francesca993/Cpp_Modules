@@ -6,7 +6,7 @@
 /*   By: francesca <francesca@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/11 08:00:08 by francesca         #+#    #+#             */
-/*   Updated: 2026/08/23 18:04:03 by francesca        ###   ########.fr       */
+/*   Updated: 2026/08/24 15:11:38 by francesca        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,6 @@ class MutantStack : public std::stack<T> {
     iterator begin();
     iterator end();
 };
-
-#include "MutantStack.tpp"
 
 #endif
 
