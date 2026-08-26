@@ -6,7 +6,7 @@
 #    By: francesca <francesca@student.42.fr>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/11 07:59:08 by francesca         #+#    #+#              #
-#    Updated: 2026/03/26 12:01:34 by francesca        ###   ########.fr        #
+#    Updated: 2026/08/26 10:37:19 by francesca        ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -65,7 +65,7 @@ $(NAME):		$(OBJS)
 				@echo "$(GREEN)🔗 Linking objects and creating $(NAME)...$(RESET)"
 				@$(CXX) $(CXXFLAGS) -o $(NAME) $(OBJS)
 				@echo "$(GREEN)→ Executable: $(NAME)$(RESET)"
-				@echo "$(GREEN)→ Run with: ./$(NAME)$(RESET) \n"
+				@echo "$(GREEN)→ Run with: ./$(NAME) <input_file.txt> $(RESET) \n"
 
 # Clean object files
 clean:

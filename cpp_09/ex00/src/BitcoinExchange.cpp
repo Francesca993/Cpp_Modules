@@ -1,0 +1,190 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   BitcoinExchange.cpp                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: francesca <francesca@student.42.fr>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/26 13:33:35 by francesca         #+#    #+#             */
+/*   Updated: 2026/08/26 11:31:30 by francesca        ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "BitcoinExchange.hpp"
+
+btc::btc()
+{
+}
+
+btc::btc(const btc &other)
+{
+	*this = other;
+}
+
+btc &btc::operator=(const btc &other)
+{
+	if (this != &other)
+		db = other.db;
+	return (*this);
+}
+
+btc::~btc()
+{
+}
+
+void btc::loadDatabase(const std::string &filename)
+{
+	std::ifstream file(filename.c_str());
+		// std::ifstream = stream di input da file (input file stream)
+	if (!file.is_open())
+		throw std::runtime_error("Error: could not open database file.");
+	std::string line;
+	std::getline(file, line); // Skip db header
+	while (std::getline(file, line))
+	{
+		std::stringstream ss(line);
+			// Qui prendi la stringa line e la trasformi in uno stream, cioè un oggetto da cui puoi leggere “a pezzi”,
+		std::string date;
+		std::string value;
+		/*
+		std::getline(ss, date, ','); // “leggi da ss fino a trovare ,
+			e metti il risultato in date”
+		std::getline(ss, value);
+		*/
+		if (std::getline(ss, date, ',') && std::getline(ss, value))
+		{
+			double rate = std::strtod(value.c_str(), NULL); // string to double
+			db[date] = rate;
+		}
+	}
+}
+
+void btc::printDb()
+{
+	for (std::map<std::string,
+		double>::iterator it = db.begin(); it != db.end(); ++it)
+	{
+		std::cout << it->first << " => " << it->second << std::endl;
+	}
+}
+
+static std::string strtrim(const std::string &str)
+{
+	size_t	start;
+	size_t	end;
+
+	start = 0;
+	while (start < str.length() && std::isspace(str[start]))
+		start++;
+	end = str.length();
+	while (end > start && std::isspace(str[end - 1]))
+		end--;
+	return (str.substr(start, end - start));
+}
+
+static bool	checkDate(std::string date)
+{
+	int	y;
+	int	m;
+	int	d;
+
+	if ((date.length() != 10) || date[4] != '-' || date[7] != '-')
+		return (false);
+	for (size_t i = 0; i < date.length(); i++)
+	{
+		if (i == 4 || i == 7)
+			continue ; // salti i '-'
+		if (!std::isdigit(date[i]))
+			return (false);
+	}
+	y = std::atoi((date.substr(0, 4).c_str()));
+	m = std::atoi((date.substr(5, 2).c_str()));
+	d = std::atoi((date.substr(8, 2).c_str()));
+	if (y >= 1000 && (m > 0 && m < 13) && (d > 0 && d < 32))
+		return (true);
+	else
+		return (false);
+}
+
+bool checkValue(std::string num)
+{
+    char    *end;
+    double  val;
+
+    if (num.empty())
+    {
+        std::cerr << "Error: bad value." << std::endl;
+        return (false);
+    }
+
+    val = std::strtod(num.c_str(), &end);
+
+    if (end == num.c_str() || *end != '\0')
+    {
+        std::cerr << "Error: bad value." << std::endl;
+        return (false);
+    }
+
+    if (val < 0)
+    {
+        std::cerr << "Error: not a positive number." << std::endl;
+        return (false);
+    }
+
+    if (val > 1000)
+    {
+        std::cerr << "Error: too large a number." << std::endl;
+        return (false);
+    }
+
+    return (true);
+}
+
+void btc::processInput(const std::string &filename)
+{
+	double	amount;
+	double	rate;
+
+	std::ifstream file(filename.c_str());
+	if (!file.is_open())
+		throw std::runtime_error("Error: could not open input file.");
+	std::string line;
+	std::getline(file, line); // skip header
+	while (std::getline(file, line))
+	{
+		std::stringstream ss(line);
+		std::string date;
+		std::string value;
+		if (!(std::getline(ss, date, '|') && std::getline(ss, value)))
+		{
+			std::cerr << "Error: bad input => " << line << std::endl;
+			continue ;
+		}
+		date = strtrim(date);
+		value = strtrim(value);
+		if (!checkDate(date))
+		{
+			std::cerr << "Error: bad input => " << line << std::endl;
+			continue ;
+		}
+		if (!checkValue(value))
+			continue ;
+		amount = std::strtod(value.c_str(), NULL);
+		std::map<std::string, double>::iterator it = db.lower_bound(date);
+		// Se lower_bound punta oltre l'ultimo elemento
+		// oppure la data trovata non è esattamente quella cercata,
+		// bisogna usare la data precedente più vicina
+		if (it == db.end() || it->first != date)
+		{
+			// Se siamo già all'inizio, non esiste una data precedente
+			if (it == db.begin())
+			{
+				std::cerr << "Error: bad input => " << line << std::endl;
+				continue ;
+			}
+			--it;
+		}
+		rate = it->second;
+		std::cout << date << " => " << amount << " = " << amount * rate << std::endl;
+	}
+}
